@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="deep-space" data-accent="nebula">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Astral OS</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070913'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(-28 32 32)' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- Cache-busted CSS loader -->
+  <script>
+    (function () {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'style.css?v=' + Date.now();
+      document.head.appendChild(link);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Animated Startup Boot Screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-stars"></div>
+    <div class="boot-content">
+      <div class="astral-logo-wrap">
+        <svg class="astral-logo" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <defs>
+            <linearGradient id="astralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b5cf6" />
+              <stop offset="50%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+          <ellipse class="logo-orbit" cx="60" cy="60" rx="50" ry="18" transform="rotate(-25 60 60)" fill="none" stroke="url(#astralGrad)" stroke-width="3" />
+          <path class="logo-star" d="M60 16 L68 52 L104 60 L68 68 L60 104 L52 68 L16 60 L52 52 Z" fill="url(#astralGrad)" />
+          <circle cx="94" cy="36" r="3.5" fill="#38bdf8" />
+        </svg>
+      </div>
+      <h1 class="boot-title">ASTRAL</h1>
+      <p class="boot-subtitle" id="boot-status">Initializing deep-space kernel...</p>
+      <div class="boot-progress-track">
+        <div class="boot-progress-bar" id="boot-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Environment -->
+  <div id="desktop" class="desktop" tabindex="0">
+    <!-- Starfield Canvas / Wallpaper Layer -->
+    <div id="wallpaper-layer" class="wallpaper-layer wallpaper-nebula">
+      <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Snap Preview Overlay -->
+    <div id="snap-preview" class="snap-preview hidden"></div>
+
+    <!-- Desktop Icons Grid -->
+    <div id="desktop-icons" class="desktop-icons" aria-label="Desktop Applications"></div>
+
+    <!-- Windows Container -->
+    <div id="windows-container" class="windows-container"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Desktop Right-Click Context Menu -->
+    <div id="context-menu" class="context-menu hidden" role="menu">
+      <button class="ctx-item" data-action="new-file">📄 New Text File</button>
+      <button class="ctx-item" data-action="new-folder">📁 New Folder</button>
+      <div class="ctx-divider"></div>
+      <button class="ctx-item" data-action="open-terminal">⌨️ Open Astral Terminal</button>
+      <button class="ctx-item" data-action="open-settings">⚙️ Personalize Wallpaper</button>
+      <div class="ctx-divider"></div>
+      <button class="ctx-item" data-action="arrange-icons">✨ Reset Icon Positions</button>
+    </div>
+
+    <!-- Start Menu Flyout -->
+    <aside id="start-menu" class="start-menu glass-panel hidden" aria-label="Start Menu">
+      <div class="start-header">
+        <div class="start-brand">
+          <svg viewBox="0 0 64 64" width="26" height="26">
+            <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="#38bdf8" stroke-width="3" />
+            <path d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z" fill="#8b5cf6" />
+          </svg>
+          <div>
+            <div class="start-os-name">Astral OS</div>
+            <div class="start-version" id="start-version-label">Build 2026-12-01.1</div>
+          </div>
+        </div>
+        <input type="search" id="start-search" class="start-search" placeholder="Search apps..." autocomplete="off" />
+      </div>
+
+      <div class="start-section-label">Applications</div>
+      <div id="start-apps-grid" class="start-apps-grid"></div>
+
+      <div class="start-footer">
+        <div class="user-badge">
+          <span class="user-avatar">A</span>
+          <span>Astral Explorer</span>
+        </div>
+        <div class="power-actions">
+          <button id="btn-reboot" class="icon-btn" title="Reboot Astral">🔄 Reboot</button>
+          <button id="btn-sleep" class="icon-btn" title="Sleep Screen">🌙 Sleep</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Quick Settings Flyout -->
+    <aside id="quick-settings" class="quick-settings glass-panel hidden" aria-label="Quick Settings">
+      <div class="qs-header">
+        <span>Quick Settings</span>
+        <span class="qs-badge" id="qs-network-status">Online</span>
+      </div>
+
+      <div class="qs-toggles">
+        <button class="qs-tile active" id="qs-starfield-toggle">
+          <span class="qs-tile-icon">✨</span>
+          <span class="qs-tile-label">Starfield</span>
+        </button>
+        <button class="qs-tile" id="qs-glass-toggle">
+          <span class="qs-tile-icon">🪟</span>
+          <span class="qs-tile-label">High Contrast</span>
+        </button>
+        <button class="qs-tile" id="qs-sound-toggle">
+          <span class="qs-tile-icon">🔊</span>
+          <span class="qs-tile-label">UI Chimes</span>
+        </button>
+        <button class="qs-tile" id="qs-check-update">
+          <span class="qs-tile-icon">🛰️</span>
+          <span class="qs-tile-label">Check Update</span>
+        </button>
+      </div>
+
+      <div class="qs-section">
+        <label class="qs-label">Cosmic Wallpaper</label>
+        <div class="qs-wallpapers">
+          <button class="wp-chip wp-nebula" data-wp="nebula" title="Deep Nebula"></button>
+          <button class="wp-chip wp-void" data-wp="void" title="Obsidian Void"></button>
+          <button class="wp-chip wp-aurora" data-wp="aurora" title="Cosmic Aurora"></button>
+          <button class="wp-chip wp-supernova" data-wp="supernova" title="Supernova Dusk"></button>
+        </div>
+      </div>
+
+      <div class="qs-section">
+        <label class="qs-label">Accent Glow</label>
+        <div class="qs-accents">
+          <button class="accent-dot" data-accent="nebula" style="background:#8b5cf6" title="Nebula Violet"></button>
+          <button class="accent-dot" data-accent="pulsar" style="background:#38bdf8" title="Pulsar Cyan"></button>
+          <button class="accent-dot" data-accent="nova" style="background:#ec4899" title="Nova Pink"></button>
+          <button class="accent-dot" data-accent="emerald" style="background:#10b981" title="Comet Emerald"></button>
+        </div>
+      </div>
+
+      <div class="qs-footer">
+        <span id="qs-battery">Battery: Checking...</span>
+        <span id="qs-build">v2026-12-01.1</span>
+      </div>
+    </aside>
+
+    <!-- Sleep Overlay -->
+    <div id="sleep-overlay" class="sleep-overlay hidden">
+      <div class="sleep-clock" id="sleep-clock">12:00</div>
+      <p>Click or press any key to wake Astral</p>
+    </div>
+
+    <!-- Bottom Taskbar -->
+    <footer id="taskbar" class="taskbar" role="navigation" aria-label="Taskbar">
+      <div class="taskbar-left">
+        <button id="start-btn" class="start-btn" aria-expanded="false" aria-controls="start-menu" title="Astral Start Menu">
+          <svg viewBox="0 0 64 64" width="22" height="22">
+            <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-25 32 32)" fill="none" stroke="currentColor" stroke-width="3.5" />
+            <path d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z" fill="currentColor" />
+          </svg>
+          <span>Astral</span>
+        </button>
+      </div>
+
+      <div id="taskbar-apps" class="taskbar-apps" role="tablist"></div>
+
+      <div class="taskbar-right">
+        <button id="quick-settings-btn" class="tray-btn" aria-expanded="false" aria-controls="quick-settings" title="Quick Settings">
+          <span id="tray-wifi">📶</span>
+          <span id="tray-battery">🔋</span>
+        </button>
+        <button id="clock-btn" class="clock-btn" title="Toggle Quick Settings">
+          <span id="taskbar-time">12:00 PM</span>
+          <span id="taskbar-date">12/1/2026</span>
+        </button>
+        <button id="show-desktop-btn" class="show-desktop-btn" title="Minimize All Windows"></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cache-busted JS loader -->
+  <script>
+    (function () {
+      const script = document.createElement('script');
+      script.src = 'app.js?v=' + Date.now();
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
